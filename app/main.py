@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from app.observability import initialize
 from app.demo_context import principal, Principal
 from app.aws import client
-from app.config import settings 
+from app.config import settings
 from app.db import connection, audit
 from app.rag import chat
 from app.guardrails import check_input, classify_input
@@ -82,7 +82,7 @@ def create_upload(body:Upload,p:Principal=Depends(principal)):
         'Key':key,'ContentType':'application/octet-stream'},ExpiresIn=300)
     return {'document_id':doc_id,'upload_url':url,'headers':{'Content-Type':'application/octet-stream'}}
 
-class CompleteUpload(BaseModel): 
+class CompleteUpload(BaseModel):
     document_id:uuid.UUID
 
 
